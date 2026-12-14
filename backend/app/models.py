@@ -42,7 +42,14 @@ class User(Base):
         "UnlockedMilestone", back_populates="user", cascade="all, delete-orphan"
     )
     step_logs = relationship("StepLog", back_populates="user", cascade="all, delete-orphan")
-
+    
+    @property
+    def active_trail(self):
+        """Returns the user's currently active trail (status == 'active'), or None."""
+        for ut in self.user_trails:
+            if ut.status == "active":
+                return ut
+        return None
 
 class Tag(Base):
     __tablename__ = "tags"
@@ -66,7 +73,6 @@ class UserInterest(Base):
     # relationships
     user = relationship("User", back_populates="interests")
     tag = relationship("Tag", back_populates="user_interests")
-
 
 class Trail(Base):
     __tablename__ = "trails"

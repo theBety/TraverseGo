@@ -1,2 +1,4 @@
 Get-Content app/*.py | Set-Clipboard - Zkopíruje obsah všech .py souborů ve složce app/ rovnou do schránky, pak dáš jen Ctrl+V, debug s chatem
 promenne co se nemeni velkymi pismeny (konfiguracni,...)
+
+uvicorn = samotny web server, posloucha na portech, prijma HTTP pozadavky a predava je kodu

@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.database import engine, Base
-from app.routers import trails
+from app.routers import trails, auth, progress
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -20,3 +20,5 @@ app = FastAPI(
 )
 
 app.include_router(trails.router)
+app.include_router(auth.router)
+app.include_router(progress.router)
